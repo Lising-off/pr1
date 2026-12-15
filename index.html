@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест DOM и Node.js</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+        .available { background: #e6ffe6; }
+        .loaned { background: #ffe6e6; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#my">Ссылка 1</a>
+        <a href="#catalog">Ссылка 2</a>
+    </nav>
+
+    <main>
+        <div id="my">Блок #my</div>
+        <ul id="my-list">
+            <li>Пункт 1</li>
+            <li>Пункт 2</li>
+        </ul>
+
+        <h2>Книги</h2>
+        <table id="books">
+            <thead>
+                <tr>
+                    <th data-sort="title">Название</th>
+                    <th>Автор</th>
+                    <th>Год</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="book available" data-id="1" data-available="true" data-genre="Фантастика">
+                    <td>Мастер и Маргарита</td>
+                    <td>Булгаков</td>
+                    <td>1967</td>
+                </tr>
+                <tr class="book loaned" data-id="2" data-available="false" data-genre="Классика">
+                    <td>Война и мир</td>
+                    <td>Толстой</td>
+                    <td>1869</td>
+                </tr>
+                <tr class="book available" data-id="3" data-available="true" data-genre="Фантастика">
+                    <td>Солярис</td>
+                    <td>Лем</td>
+                    <td>1961</td>
+                </tr>
+                <tr class="book available" data-id="4" data-available="true" data-genre="Детектив">
+                    <td>Убийство в Восточном экспрессе</td>
+                    <td>Кристи</td>
+                    <td>1934</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <form id="add-form">
+            <input type="text" name="title" required placeholder="Название">
+            <input type="text" name="author" required placeholder="Автор">
+            <button type="submit">Добавить</button>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
